@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Sirat — Muslim Daily &amp; Hifz</title>
+  <title>Sirat — Salah, 365 Hadiths, Hifz 365 &amp; Pillars</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
@@ -16,75 +16,74 @@
 </head>
 <body>
   <div id="storage-warning" class="banner banner-danger hidden" role="alert">
-    Browser storage is restricted. Export a JSON backup to protect your Hifz and prayer data.
+    Browser storage is restricted. Export a JSON backup from Settings to protect your Hifz and Pillars data.
   </div>
 
   <header class="app-header">
     <div>
       <h1 class="app-title">Sirat <span class="arabic-brand">صِرَاط</span></h1>
-      <p id="header-sub" class="header-sub">Qur'an &amp; Sahih Hadith Daily Guide</p>
+      <p class="header-sub">Qur'an &amp; Sahih Hadith Only</p>
     </div>
-    <div class="date-badge">
-      <span id="header-day-name">Today</span>
-      <strong id="header-date-str"></strong>
+    <div class="header-right">
+      <div class="date-badge">
+        <span id="header-day-name">Today</span>
+        <strong id="header-date-str"></strong>
+      </div>
+      <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Masjid Times and Backup Settings" title="Masjid Times &amp; Backup">&#9881;</button>
     </div>
   </header>
 
   <main class="app-main">
-    <!-- TAB 1: DAILY MAPPER -->
-    <section id="view-day" class="view active" aria-label="Muslim Daily Map">
+    <!-- TAB 1: SALAH & ADHKAR (MAIN, RECURRING) -->
+    <section id="view-salah" class="view active" aria-label="Salah and Daily Adhkar">
       <article class="card hero-card">
         <div class="hero-top">
-          <span id="phase-badge" class="pill pill-emerald">NOW</span>
-          <span id="masjid-label-top" class="muted-inline"></span>
+          <span id="hero-status-pill" class="pill pill-emerald">UPCOMING</span>
+          <span id="salah-masjid-name" class="muted-inline"></span>
         </div>
-        <h2 id="current-phase-title" class="hero-title"></h2>
-        <p id="current-phase-guide" class="hero-desc"></p>
-        <p id="current-phase-source" class="source-tag"></p>
+        <h2 id="hero-prayer-name" class="hero-title"></h2>
+        <p id="hero-prayer-times" class="hero-times"></p>
 
+        <div class="sunnah-triplet">
+          <div class="sunnah-box">
+            <span class="sunnah-label">Before Sunnah</span>
+            <strong id="hero-before-sunnah">—</strong>
+          </div>
+          <div class="sunnah-box sunnah-fard">
+            <span class="sunnah-label">Fard</span>
+            <strong id="hero-fard-rakahs">—</strong>
+          </div>
+          <div class="sunnah-box">
+            <span class="sunnah-label">After Sunnah</span>
+            <strong id="hero-after-sunnah">—</strong>
+          </div>
+        </div>
+
+        <p id="hero-prayer-note" class="hero-desc"></p>
+        <p id="hero-prayer-src" class="source-tag"></p>
+
+        <div id="extra-window-banner" class="banner banner-emerald hidden"></div>
         <div id="friday-banner" class="banner banner-gold hidden">
-          <strong>Jumu'ah Today:</strong> Take Ghusl, wear clean clothes, use fragrance, go early to the Masjid, recite Surah Al-Kahf (18), and send abundant Salawat upon the Prophet (&#65018;).
-          <span class="source-inline">[Sahih al-Bukhari 883, 881; Sahih Muslim 857; Sunan an-Nasa'i 1374]</span>
+          <strong>Jumu'ah:</strong> Ghusl, clean clothes, fragrance, arrive early, recite Surah Al-Kahf (18), and send abundant Salawat upon the Prophet (&#65018;).
+          <span class="source-inline">[Sahih al-Bukhari 881, 883; Sahih Muslim 857; Sunan an-Nasa'i 1374]</span>
         </div>
       </article>
 
-      <!-- DAILY LEARNING SUGGESTION (STORY / HADITH / AQIDAH / SEERAH) -->
-      <article class="card learn-daily-card">
-        <div class="hero-top">
-          <span id="daily-learn-badge" class="pill pill-gold">TODAY'S LEARNING</span>
-          <span id="daily-learn-progress" class="muted-inline"></span>
-        </div>
-        <h3 id="daily-learn-title" class="daily-learn-title"></h3>
-        <p id="daily-learn-body" class="daily-learn-body"></p>
-        <p id="daily-learn-action" class="daily-learn-action"></p>
-        <p id="daily-learn-ref" class="source-tag"></p>
-        <div class="daily-learn-actions">
-          <button id="btn-next-lesson" class="btn btn-primary" type="button">Mark Read &amp; Queue Next</button>
-          <a id="link-lesson-quran" class="btn btn-secondary hidden" href="https://quran.com" target="_blank" rel="noopener noreferrer">Read in Qur'an</a>
-        </div>
-      </article>
-
+      <!-- QUIET DAILY CHECK: 5 FARD PRAYERS + TAHAJJUD ONLY -->
       <article class="card">
         <div class="card-head">
-          <h3 class="card-title">Local Masjid Prayer Schedule</h3>
-          <button id="btn-jump-masjid" class="btn-link" type="button">Edit Times</button>
+          <h3 class="card-title">Today's Fard &amp; Tahajjud</h3>
+          <span class="tiny-badge">Resets Daily</span>
         </div>
-        <div id="salah-strip" class="salah-grid"></div>
-        <p class="tiny-note">Tap a Fard prayer after praying to quietly mark it for today. Sunnah prayers (Rawatib, Duha, Witr, Tahajjud) appear as calm guidance below.</p>
+        <div id="fard-strip" class="fard-grid"></div>
       </article>
 
+      <!-- AUTO-MATCHED ADHKAR DIRECTLY BELOW -->
       <article class="card">
-        <h3 class="card-title">Your Day by Qur'an &amp; Authentic Hadith</h3>
-        <p class="muted">Mapped strictly around your local Masjid times — primary texts only, zero commentary or clutter.</p>
-        <div id="day-timeline" class="timeline"></div>
-      </article>
-    </section>
-
-    <!-- TAB 2: AUTHENTIC ADHKAR -->
-    <section id="view-adhkar" class="view" aria-label="Authentic Adhkar">
-      <article class="card">
-        <h2 class="section-title">Authentic Daily Adhkar</h2>
-        <p class="muted">Tap any dhikr card to count. Automatically opens the current time window and resets cleanly each morning.</p>
+        <div class="card-head">
+          <h3 class="card-title">Authentic Adhkar</h3>
+          <span id="adhkar-window-hint" class="muted-inline"></span>
+        </div>
         <div class="segment-bar" role="tablist">
           <button class="seg-btn active" data-adhkar="morning" type="button">Morning</button>
           <button class="seg-btn" data-adhkar="salah" type="button">Post-Salah</button>
@@ -100,11 +99,47 @@
       </button>
     </section>
 
-    <!-- TAB 3: HIFZ (BECOME HAFIZ) -->
-    <section id="view-hifz" class="view" aria-label="Hifz Memorization">
+    <!-- TAB 2: 365 HADITHS (RECURRING, DATE-DRIVEN) -->
+    <section id="view-hadith" class="view" aria-label="365 Authentic Hadiths">
       <article class="card hero-card">
         <div class="hero-top">
-          <span class="pill pill-gold">HAFIZ JOURNEY</span>
+          <span id="hadith-day-pill" class="pill pill-gold">DAY 1 / 365</span>
+          <span id="hadith-cat-pill" class="pill pill-emerald"></span>
+        </div>
+        <div id="hadith-start-note" class="banner banner-gold hidden"></div>
+        <h2 id="hadith-title" class="hero-title"></h2>
+        <p id="hadith-narrator" class="hadith-narrator"></p>
+        <blockquote id="hadith-text" class="hadith-quote"></blockquote>
+        <p id="hadith-ref" class="source-tag"></p>
+        <div class="btn-row-auto">
+          <a id="hadith-quran-link" class="btn btn-secondary hidden" href="https://quran.com" target="_blank" rel="noopener noreferrer">Read Related Ayah on Quran.com</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Browse &amp; Search 365 Hadiths</h3>
+            <p id="hadith-list-count" class="muted" style="margin:0;"></p>
+          </div>
+          <button id="btn-toggle-hadith-drawer" class="btn-link" type="button">Open Library</button>
+        </div>
+
+        <div id="hadith-drawer" class="hidden" style="margin-top:12px;">
+          <div class="search-row">
+            <input id="hadith-search" class="field-input" type="search" placeholder="Search keyword, narrator, or book..." />
+            <select id="hadith-cat-filter" class="field-input"></select>
+          </div>
+          <div id="hadith-browse-list" class="accordion-stack" style="margin-top:10px;"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: HIFZ 365 (PROGRESSIVE + ADAPTIVE) -->
+    <section id="view-hifz" class="view" aria-label="Hifz 365 Memorization Engine">
+      <article class="card hero-card">
+        <div class="hero-top">
+          <span id="hifz-phase-pill" class="pill pill-gold">HIFZ 365 · JUZ 30 &rarr; 1</span>
           <span id="hifz-eta" class="muted-inline"></span>
         </div>
         <h2 id="hifz-progress-title" class="hero-title">0 / 6,236 Ayahs</h2>
@@ -112,125 +147,291 @@
           <div id="hifz-progress-fill" class="progress-fill" style="width: 0%"></div>
         </div>
         <p id="hifz-stats-line" class="hero-desc"></p>
-        <p class="source-tag">"And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?" — Al-Qamar 54:17 · "Keep revisiting the Qur'an, for it escapes faster than camels from their tethers." — Sahih al-Bukhari 5033</p>
+        <p class="source-tag">"Keep revisiting the Qur'an, for it escapes faster than camels from their tethers." — Sahih al-Bukhari 5033</p>
       </article>
 
-      <article class="card">
-        <h3 class="card-title">1. Today's Sabaq (New Memorization)</h3>
-        <p id="sabaq-assignment" class="hifz-focus"></p>
-        <p class="muted">Read the assigned Ayahs 10× looking at the Mushaf with audio, recite 5× from memory, then recite them in your Sunnah prayers today.</p>
-        <div class="btn-row">
-          <button id="btn-complete-sabaq" class="btn btn-primary" type="button">Log Today's Sabaq</button>
-          <a id="link-open-quran" class="btn btn-secondary" href="https://quran.com/114" target="_blank" rel="noopener noreferrer">Open on Quran.com</a>
-        </div>
-      </article>
+      <!-- ADAPTIVE RECOVERY BANNER (2-DAY CONSOLIDATION OR 3+ DAY RETURN PROTOCOL) -->
+      <div id="hifz-recovery-banner" class="banner banner-gold hidden"></div>
 
-      <article class="card">
-        <h3 class="card-title">2. Sabqi (Last 7 Days Review)</h3>
-        <div id="sabqi-box" class="prose-stack"></div>
-      </article>
+      <!-- 3-DAY GRACE WINDOW PENDING DAYS BANNER -->
+      <div id="hifz-pending-banner" class="banner banner-emerald hidden"></div>
 
+      <!-- STRICT 3-DAY RETROACTIVE WINDOW SELECTOR -->
       <article class="card">
         <div class="card-head">
-          <h3 class="card-title">3. Manzil (Rotating Long-Term Revision)</h3>
-          <button id="btn-done-manzil" class="btn-link" type="button">Mark Reviewed</button>
+          <h3 class="card-title">Log Window</h3>
+          <span class="tiny-badge">3-Day Max Backfill</span>
         </div>
-        <div id="manzil-box" class="prose-stack"></div>
+        <div id="hifz-date-strip" class="date-strip"></div>
       </article>
 
-      <article class="card">
-        <h3 class="card-title">Hifz Pace &amp; Track</h3>
-        <div class="settings-grid">
-          <label class="field">
-            <span>Memorization Order</span>
-            <select id="select-hifz-order">
-              <option value="juz30_up">Juz 30 &rarr; Juz 1 (An-Nas upward)</option>
-              <option value="surah1_up">Surah 1 &rarr; 114 (Al-Fatihah onward)</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Daily New Ayahs</span>
-            <select id="select-daily-ayahs">
-              <option value="3">3 Ayahs / day (Gentle)</option>
-              <option value="5">5 Ayahs / day (Steady)</option>
-              <option value="7">7 Ayahs / day (Strong)</option>
-              <option value="10">10 Ayahs / day (Intensive)</option>
-              <option value="15">15 Ayahs / day (~1 Page/day)</option>
-              <option value="20">20 Ayahs / day (Accelerated)</option>
-            </select>
-          </label>
-        </div>
-      </article>
+      <!-- ACTIVE DAY MISSION CARD (SABAQ CHUNKS + SABQI SRS + MANZIL) -->
+      <div id="hifz-day-card"></div>
 
+      <!-- RECENT LOGS (OLDER THAN 3 DAYS LOCKED READ-ONLY) -->
       <article class="card">
         <div class="card-head">
-          <h3 class="card-title">All 114 Surahs</h3>
+          <h3 class="card-title">Recent Hifz Log</h3>
+          <span class="muted-inline">Older than 3d = Locked &#128274;</span>
+        </div>
+        <div id="hifz-history-list" class="history-list"></div>
+      </article>
+
+      <!-- ALL 114 SURAHS (JUZ 30 -> JUZ 1) -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">All 114 Surahs (An-Nas &rarr; Al-Fatihah)</h3>
           <input id="surah-search" class="mini-search" type="search" placeholder="Search Surah..." />
         </div>
+        <p class="muted">Mark Surahs you already know as Hafiz &#10003; — the daily engine skips memorized Ayahs automatically and rotates them into Manzil.</p>
         <div id="surah-list" class="surah-list"></div>
       </article>
     </section>
 
-    <!-- TAB 4: LEARN ISLAM + MASJID & BACKUP -->
-    <section id="view-learn" class="view" aria-label="Learn Islam and Masjid Settings">
-      <article class="card">
-        <h2 class="section-title">30-Day Core Islam Curriculum</h2>
-        <p class="muted">Prophets' stories from the Qur'an, authentic Hadith, Seerah, Aqidah, Fiqh, and character — rolling queue so missed days are never lost.</p>
-        <div id="curriculum-list" class="accordion-stack"></div>
-      </article>
+    <!-- TAB 4: PILLARS (ZAKAT, FASTING & HAJJ SIMULATOR) -->
+    <section id="view-pillars" class="view" aria-label="Zakat, Fasting and Hajj Simulator">
+      <div class="curr-bar">
+        <span class="muted-inline">Currency</span>
+        <div class="curr-pills">
+          <button class="curr-btn active" data-curr="INR" type="button">INR (&#8377;)</button>
+          <button class="curr-btn" data-curr="SAR" type="button">SAR (&#65020;)</button>
+        </div>
+      </div>
 
+      <!-- 1. ZAKAT CALCULATOR -->
       <article class="card">
-        <h3 class="card-title">Essential Foundations (Quick Reference)</h3>
-        <p class="muted">Direct verses of the Qur'an and Sahih Hadith — zero external blogs, forums, or commentary.</p>
-        <div id="learn-modules" class="accordion-stack"></div>
-      </article>
+        <div class="card-head">
+          <h2 class="section-title">Zakat Calculator (2.5%)</h2>
+          <span class="pill pill-gold">1/40th · 1 Lunar Year</span>
+        </div>
+        <p class="muted">Due at 2.5% on net wealth held 1 lunar year at or above Nisab: 85g Gold (20 Mithqal) or 595g Silver (200 Dirhams). [Sahih al-Bukhari 1447, 1454; Sunan Abi Dawud 1573]</p>
 
-      <article id="masjid-settings-card" class="card">
-        <h3 class="card-title">Local Masjid Times Setup</h3>
-        <p class="muted">Enter your neighborhood masjid's Adhan and Jama'ah times. Your entire Daily Map syncs automatically.</p>
-        <label class="field full-field">
-          <span>Local Masjid Name</span>
-          <input id="input-masjid-name" type="text" placeholder="e.g. Jama Masjid" />
-        </label>
-        <div id="masjid-times-form" class="masjid-form"></div>
-        <button id="btn-save-masjid" class="btn btn-primary btn-block" type="button">Save Local Masjid Times</button>
-      </article>
-
-      <article class="card">
-        <h3 class="card-title">Unbreakable Storage &amp; JSON Backup</h3>
-        <p class="muted">Saved automatically to dual-mirrored storage. Export a JSON copy periodically to restore on any device.</p>
-        <div class="backup-actions">
-          <button id="btn-export-json" class="btn btn-secondary" type="button">Export JSON</button>
-          <label class="btn btn-secondary file-btn">
-            Import JSON
-            <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Nisab Standard</span>
+            <select id="z-nisab-basis">
+              <option value="silver">Silver (595g)</option>
+              <option value="gold">Gold (85g)</option>
+            </select>
           </label>
+          <label class="field">
+            <span>Gold Rate / gram</span>
+            <input id="z-gold-price" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Silver Rate / gram</span>
+            <input id="z-silver-price" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Cash &amp; Bank Balance</span>
+            <input id="z-cash" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Gold Owned (grams)</span>
+            <input id="z-gold-g" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Silver Owned (grams)</span>
+            <input id="z-silver-g" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Investments / Shares</span>
+            <input id="z-invest" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Business Goods for Sale</span>
+            <input id="z-stock" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Money Owed to You</span>
+            <input id="z-recv" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Debts Due Immediately (&minus;)</span>
+            <input id="z-debt" type="number" min="0" step="any" />
+          </label>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-cell">
+            <span>Net Zakatable</span>
+            <strong id="z-out-net">0</strong>
+          </div>
+          <div class="result-cell">
+            <span>Nisab Threshold</span>
+            <strong id="z-out-nisab">0</strong>
+          </div>
+          <div class="result-cell">
+            <span>Status</span>
+            <strong id="z-out-status">—</strong>
+          </div>
+          <div class="result-cell result-highlight">
+            <span>Zakat Payable (2.5%)</span>
+            <strong id="z-out-due">0</strong>
+          </div>
+        </div>
+
+        <details class="learn-mod" style="margin-top:10px;">
+          <summary>8 Qur'anic Recipients of Zakat (At-Tawbah 9:60)</summary>
+          <div class="mod-body">
+            <div class="proof-block">
+              <p>"Zakah expenditures are only for the poor (Al-Fuqara), the needy (Al-Masakin), those employed to collect it, those whose hearts are to be reconciled, freeing captives, those in debt, in the cause of Allah, and the stranded traveler — an obligation imposed by Allah."</p>
+              <p class="proof-ref">Qur'an — At-Tawbah 9:60</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 2. FASTING TRACKER -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="section-title">Fasting Tracker</h2>
+          <span id="fast-year-total" class="pill pill-emerald">0 Fasts Logged</span>
+        </div>
+        <p class="source-tag" style="margin-bottom:10px;">"Every deed of the son of Adam is for him except fasting; it is for Me and I shall reward for it." — Sahih al-Bukhari 1904; Sahih Muslim 1151</p>
+
+        <div class="counter-grid">
+          <div class="counter-box">
+            <span class="counter-label">Ramadan Fard</span>
+            <strong id="fast-ramadan-count" class="counter-val">0 / 30</strong>
+            <div class="mini-stepper">
+              <button id="btn-ramadan-minus" class="btn-mini" type="button">&minus;</button>
+              <button id="btn-ramadan-plus" class="btn-mini" type="button">+</button>
+            </div>
+          </div>
+          <div class="counter-box">
+            <span class="counter-label">6 of Shawwal</span>
+            <strong id="fast-shawwal-count" class="counter-val">0 / 6</strong>
+            <div class="mini-stepper">
+              <button id="btn-shawwal-minus" class="btn-mini" type="button">&minus;</button>
+              <button id="btn-shawwal-plus" class="btn-mini" type="button">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fast-log-row">
+          <select id="fast-today-type" class="field-input">
+            <option value="mon_thu">Monday / Thursday Sunnah</option>
+            <option value="white_day">White Days (13, 14, 15 Hijri)</option>
+            <option value="arafah">Day of Arafah (9 Dhul-Hijjah)</option>
+            <option value="ashura">Day of Ashura (10 Muharram)</option>
+            <option value="ramadan">Ramadan</option>
+            <option value="shawwal">6 of Shawwal</option>
+            <option value="voluntary">Voluntary Fast</option>
+          </select>
+          <button id="btn-log-fast-today" class="btn btn-primary" type="button">Log Today</button>
+        </div>
+
+        <div id="fast-recent-list" class="chip-wrap"></div>
+
+        <details class="learn-mod" style="margin-top:10px;">
+          <summary>Authentic Prophetic Fasts (Sahih Sources)</summary>
+          <div class="mod-body">
+            <div class="proof-block"><p><strong>Ramadan + 6 of Shawwal:</strong> Equivalent to fasting the entire year.</p><p class="proof-ref">Sahih Muslim 1164</p></div>
+            <div class="proof-block"><p><strong>Mondays &amp; Thursdays:</strong> Deeds are presented to Allah on Mondays and Thursdays.</p><p class="proof-ref">Jami' at-Tirmidhi 747 (Hasan Sahih); Sahih Muslim 1162</p></div>
+            <div class="proof-block"><p><strong>3 Days Every Lunar Month (13th, 14th, 15th):</strong> Like fasting perpetually.</p><p class="proof-ref">Sahih al-Bukhari 1981; Sunan an-Nasa'i 2434 (Sahih)</p></div>
+            <div class="proof-block"><p><strong>Day of Arafah:</strong> Expiates the sins of the previous year and the coming year. <strong>Ashura:</strong> Expiates the previous year.</p><p class="proof-ref">Sahih Muslim 1162</p></div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 3. HAJJ SAVING SIMULATOR -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="section-title">Hajj Saving Simulator</h2>
+          <span id="h-out-pct" class="pill pill-gold">0%</span>
+        </div>
+        <p class="source-tag" style="margin-bottom:10px;">"An accepted Hajj has no reward except Paradise." — Sahih al-Bukhari 1521 · Qur'an Ali 'Imran 3:97</p>
+
+        <div class="progress-track">
+          <div id="h-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="form-grid-2" style="margin-top:10px;">
+          <label class="field">
+            <span>Estimated Hajj Cost</span>
+            <input id="h-target" type="number" min="0" step="any" />
+          </label>
+          <label class="field">
+            <span>Saved So Far</span>
+            <input id="h-saved" type="number" min="0" step="any" />
+          </label>
+          <label class="field full-span">
+            <span>Monthly Saving Plan</span>
+            <input id="h-monthly" type="number" min="0" step="any" />
+          </label>
+        </div>
+
+        <div class="fast-log-row" style="margin-top:10px;">
+          <input id="h-add-amount" class="field-input" type="number" min="0" step="any" placeholder="Deposit amount..." />
+          <button id="btn-hajj-add" class="btn btn-secondary" type="button">+ Add Savings</button>
+        </div>
+
+        <div class="result-grid" style="margin-top:10px;">
+          <div class="result-cell">
+            <span>Remaining</span>
+            <strong id="h-out-rem">0</strong>
+          </div>
+          <div class="result-cell result-highlight">
+            <span>Projected Readiness</span>
+            <strong id="h-out-eta">—</strong>
+          </div>
         </div>
       </article>
     </section>
   </main>
 
+  <!-- SETTINGS MODAL (MASJID TIMES + JSON BACKUP) -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="section-title">Masjid Times &amp; Backup</h2>
+        <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close Settings">&times;</button>
+      </div>
+
+      <label class="field full-field">
+        <span>Local Masjid Name</span>
+        <input id="input-masjid-name" type="text" placeholder="e.g. Jama Masjid" />
+      </label>
+      <div id="masjid-times-form" class="masjid-form"></div>
+      <button id="btn-save-masjid" class="btn btn-primary btn-block" type="button">Save Masjid Times</button>
+
+      <hr class="divider" />
+
+      <h3 class="card-title">JSON Backup &amp; Restore</h3>
+      <p id="backup-meta" class="muted">Dual-mirrored localStorage enabled. Export regularly so a year of Hifz logs is never lost.</p>
+      <div class="backup-actions">
+        <button id="btn-export-json" class="btn btn-secondary" type="button">Export JSON</button>
+        <label class="btn btn-secondary file-btn">
+          Import JSON
+          <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="nav-btn active" data-tab="day" type="button">
+    <button class="nav-btn active" data-tab="salah" type="button">
       <span class="nav-icon" aria-hidden="true">&#9790;</span>
-      <span>Day Map</span>
+      <span>Salah</span>
     </button>
-    <button class="nav-btn" data-tab="adhkar" type="button">
+    <button class="nav-btn" data-tab="hadith" type="button">
       <span class="nav-icon" aria-hidden="true">&#10022;</span>
-      <span>Adhkar</span>
+      <span>365 Hadiths</span>
     </button>
     <button class="nav-btn" data-tab="hifz" type="button">
       <span class="nav-icon" aria-hidden="true">&#9733;</span>
-      <span>Hifz</span>
+      <span>Hifz 365</span>
     </button>
-    <button class="nav-btn" data-tab="learn" type="button">
-      <span class="nav-icon" aria-hidden="true">&#9776;</span>
-      <span>Learn &amp; Masjid</span>
+    <button class="nav-btn" data-tab="pillars" type="button">
+      <span class="nav-icon" aria-hidden="true">&#9670;</span>
+      <span>Pillars</span>
     </button>
   </nav>
 
+  <script src="./hadiths.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

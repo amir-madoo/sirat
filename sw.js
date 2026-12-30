@@ -1,8 +1,9 @@
-const CACHE_NAME = "sirat-muslim-v2.0";
+const CACHE_NAME = "sirat-v3.1";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
+  "./hadiths.js",
   "./app.js",
   "./manifest.json",
   "./favicon.svg",
@@ -30,16 +31,34 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        if (resp && resp.ok && resp.type === "basic") {
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isCoreCode = /\.(html|js|css|json)$/.test(url.pathname) || url.pathname.endsWith("/");
+
+  if (isCoreCode) {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp && resp.ok) {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return resp;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return resp;
+      });
     })
   );
 });

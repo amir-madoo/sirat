@@ -1,7 +1,7 @@
 {
-  "name": "Sirat \u2014 Muslim Daily & Hifz",
+  "name": "Sirat — Salah, 365 Hadiths, Hifz 365 & Pillars",
   "short_name": "Sirat",
-  "description": "Calm Qur'an & Sahih Hadith daily Muslim mapper, local Masjid prayer times, authentic Adhkar, daily Islamic learning, and Hifz tracker.",
+  "description": "Zero-friction Qur'an & Sahih Hadith daily companion: upcoming Salah with Sunnahs & auto-matched Adhkar, 365 authentic Hadiths, adaptive 1-year Hifz engine, and Zakat/Fasting/Hajj simulators.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
